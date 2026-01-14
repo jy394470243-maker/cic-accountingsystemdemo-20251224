@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Financial Accounting System Design System
+  Theme: Professional Teal & Mint - Clean, trustworthy, modern
+  All colors MUST be HSL format
+*/
+
+@layer base {
+  :root {
+    /* === Core Brand Colors === */
+    --primary: 174 73% 41%;              /* Teal - Main brand color for CTAs and emphasis */
+    --primary-hover: 174 73% 35%;        /* Darker teal for hover states */
+    --primary-light: 174 73% 90%;        /* Light teal for backgrounds */
+    --primary-foreground: 0 0% 100%;     /* White text on primary */
+
+    /* === Neutral Palette === */
+    --background: 117 31% 87%;           /* Soft mint background - calm, professional */
+    --foreground: 210 40% 10%;           /* Dark blue-gray text - high readability */
+    
+    --card: 0 0% 100%;                   /* White cards for content */
+    --card-foreground: 210 40% 10%;      /* Dark text on cards */
+    
+    --muted: 220 14.3% 95.9%;            /* Light gray for subtle backgrounds */
+    --muted-foreground: 220 8.9% 46.1%;  /* Medium gray for less important text */
+
+    /* === Interactive Elements === */
+    --border: 220 13% 91%;               /* Subtle borders */
+    --input: 220 13% 91%;                /* Input borders */
+    --ring: 174 73% 41%;                 /* Focus ring matches primary */
+    
+    /* === Secondary & Accent Colors === */
+    --secondary: 210 40% 96.1%;          /* Light blue-gray backgrounds */
+    --secondary-foreground: 222.2 47.4% 11.2%; /* Dark text on secondary */
+    
+    --accent: 174 50% 95%;               /* Subtle teal accent */
+    --accent-foreground: 174 73% 25%;    /* Dark teal text on accent */
+
+    /* === Status Colors === */
+    --success: 142 76% 36%;              /* Green for success states */
+    --success-foreground: 0 0% 100%;     /* White text on success */
+    
+    --warning: 38 92% 50%;               /* Orange for warnings */
+    --warning-foreground: 0 0% 0%;       /* Black text on warning */
+    
+    --destructive: 0 84.2% 60.2%;        /* Red for destructive actions */
+    --destructive-foreground: 210 40% 98%; /* White text on destructive */
+
+    /* === Popover & Dialog === */
+    --popover: 0 0% 100%;                /* White popover background */
+    --popover-foreground: 210 40% 10%;   /* Dark text in popovers */
+
+    /* === Layout Specific === */
+    --header-background: 117 31% 87%;    /* Matches main background */
+    
+    --sidebar-background: 184 40% 75%;   /* Muted teal sidebar */
+    --sidebar-foreground: 240 5.3% 26.1%; /* Dark gray text */
+    --sidebar-primary: 240 5.9% 10%;     /* Dark selection */
+    --sidebar-primary-foreground: 0 0% 98%; /* White text on selection */
+    --sidebar-accent: 240 4.8% 95.9%;    /* Light hover state */
+    --sidebar-accent-foreground: 240 5.9% 10%; /* Dark text on hover */
+    --sidebar-border: 220 13% 91%;       /* Subtle sidebar borders */
+    --sidebar-ring: 174 73% 41%;         /* Teal focus ring */
+
+    /* === Design Tokens === */
+    --radius: 0.75rem;                   /* Rounded corners for modern feel */
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 13% 91% / 0.5);
+    --shadow-md: 0 4px 6px -1px hsl(220 13% 91% / 0.5);
+    --shadow-lg: 0 10px 15px -3px hsl(220 13% 91% / 0.5);
+    --shadow-xl: 0 20px 25px -5px hsl(220 13% 91% / 0.6);
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* === Dark Mode Theme === */
+  .dark {
+    /* Core Brand */
+    --primary: 174 73% 55%;              /* Brighter teal for dark mode */
+    --primary-hover: 174 73% 65%;        /* Lighter on hover */
+    --primary-light: 174 73% 15%;        /* Dark teal background */
+    --primary-foreground: 222.2 84% 4.9%; /* Dark text on primary */
+    
+    /* Neutral Palette */
+    --background: 222.2 84% 4.9%;        /* Very dark blue */
+    --foreground: 210 40% 98%;           /* Almost white text */
+    
+    --card: 222.2 84% 4.9%;              /* Dark card background */
+    --card-foreground: 210 40% 98%;      /* Light text on cards */
+    
+    --muted: 217.2 32.6% 17.5%;          /* Dark muted background */
+    --muted-foreground: 215 20.2% 65.1%; /* Medium light gray text */
+    
+    /* Interactive Elements */
+    --border: 217.2 32.6% 17.5%;         /* Dark borders */
+    --input: 217.2 32.6% 17.5%;          /* Dark input borders */
+    --ring: 174 73% 55%;                 /* Bright teal focus ring */
+    
+    /* Secondary & Accent */
+    --secondary: 217.2 32.6% 17.5%;      /* Dark secondary background */
+    --secondary-foreground: 210 40% 98%; /* Light text */
+    
+    --accent: 217.2 32.6% 17.5%;         /* Dark accent background */
+    --accent-foreground: 210 40% 98%;    /* Light text */
+    
+    /* Status Colors */
+    --success: 142 76% 45%;              /* Brighter green */
+    --success-foreground: 0 0% 100%;     /* White text */
+    
+    --warning: 38 92% 60%;               /* Brighter orange */
+    --warning-foreground: 0 0% 0%;       /* Black text */
+    
+    --destructive: 0 62.8% 30.6%;        /* Dark red */
+    --destructive-foreground: 210 40% 98%; /* Light text */
+    
+    /* Popover */
+    --popover: 222.2 84% 4.9%;           /* Dark popover */
+    --popover-foreground: 210 40% 98%;   /* Light text */
+    
+    /* Sidebar */
+    --sidebar-background: 240 5.9% 10%;  /* Very dark sidebar */
+    --sidebar-foreground: 240 4.8% 95.9%; /* Light text */
+    --sidebar-primary: 174 73% 55%;      /* Teal selection */
+    --sidebar-primary-foreground: 0 0% 100%; /* White text */
+    --sidebar-accent: 240 3.7% 15.9%;    /* Dark hover state */
+    --sidebar-accent-foreground: 240 4.8% 95.9%; /* Light text */
+    --sidebar-border: 240 3.7% 15.9%;    /* Dark borders */
+    --sidebar-ring: 174 73% 55%;         /* Bright teal focus */
+    
+    /* Shadows for dark mode */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+  
+  /* Prevent horizontal page scrolling while allowing table horizontal scroll */
+  html {
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+  }
+}

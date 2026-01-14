@@ -1,0 +1,693 @@
+{
+  "project": "會計系統後端服務器開發",
+  "version": "1.0.0",
+  "createdDate": "2024-12-24",
+  "lastUpdated": "2025-12-25",
+  "tasks": [
+    {
+      "id": "T001",
+      "category": "專案初始化",
+      "title": "建立後端專案目錄結構",
+      "description": "建立server目錄及所有必要的子目錄結構",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 0.5,
+      "dependencies": [],
+      "files": [
+        "server/src",
+        "server/src/controllers",
+        "server/src/services",
+        "server/src/models",
+        "server/src/routes",
+        "server/src/middleware",
+        "server/src/utils",
+        "server/config",
+        "database"
+      ]
+    },
+    {
+      "id": "T002",
+      "category": "專案初始化",
+      "title": "建立後端package.json與TypeScript配置",
+      "description": "建立後端專案的package.json、tsconfig.json等配置文件",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 1,
+      "dependencies": [
+        "T001"
+      ],
+      "files": [
+        "server/package.json",
+        "server/tsconfig.json",
+        "server/.gitignore"
+      ]
+    },
+    {
+      "id": "T003",
+      "category": "資料庫",
+      "title": "設計完整資料庫結構",
+      "description": "根據前端資料模型設計完整的MSSQL資料庫表結構，包含所有必要的欄位、主鍵、外鍵、索引",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 4,
+      "dependencies": [],
+      "files": [
+        "database/schema.sql"
+      ]
+    },
+    {
+      "id": "T004",
+      "category": "資料庫",
+      "title": "建立資料庫初始化SQL腳本",
+      "description": "建立CREATE DATABASE語句和所有表的CREATE TABLE語句",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T003"
+      ],
+      "files": [
+        "database/init.sql"
+      ]
+    },
+    {
+      "id": "T005",
+      "category": "資料庫",
+      "title": "建立資料庫索引與約束SQL腳本",
+      "description": "建立所有必要的索引、外鍵約束、檢查約束等",
+      "priority": "medium",
+      "status": "completed",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T004"
+      ],
+      "files": [
+        "database/indexes.sql",
+        "database/constraints.sql"
+      ]
+    },
+    {
+      "id": "T006",
+      "category": "配置管理",
+      "title": "建立資料庫配置檔案系統",
+      "description": "建立database.json配置檔案和配置檔案載入模組",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 1,
+      "dependencies": [
+        "T001"
+      ],
+      "files": [
+        "server/config/database.json.example",
+        "server/src/config/database.ts"
+      ]
+    },
+    {
+      "id": "T007",
+      "category": "基礎設施",
+      "title": "建立資料庫連線管理模組",
+      "description": "實作MSSQL資料庫連線池管理和連線工具類",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T006"
+      ],
+      "files": [
+        "server/src/utils/db.ts"
+      ]
+    },
+    {
+      "id": "T008",
+      "category": "基礎設施",
+      "title": "建立Express應用程式主檔案",
+      "description": "建立app.ts和server.ts，設定Express中間件、CORS、錯誤處理等",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T002"
+      ],
+      "files": [
+        "server/src/app.ts",
+        "server/src/server.ts"
+      ]
+    },
+    {
+      "id": "T009",
+      "category": "基礎設施",
+      "title": "建立API回應格式標準化中間件",
+      "description": "建立統一的API回應格式處理和錯誤處理中間件",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 1,
+      "dependencies": [
+        "T008"
+      ],
+      "files": [
+        "server/src/middleware/response.ts",
+        "server/src/middleware/errorHandler.ts"
+      ]
+    },
+    {
+      "id": "T010",
+      "category": "資料模型",
+      "title": "建立會計科目資料模型與Repository",
+      "description": "建立AccountSubject的TypeScript介面和資料庫操作Repository",
+      "priority": "high",
+      "status": "completed",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/AccountSubject.ts",
+        "server/src/services/accountSubjectService.ts"
+      ]
+    },
+    {
+      "id": "T011",
+      "category": "API實作",
+      "title": "實作會計科目API端點",
+      "description": "實作GET, POST, PUT, DELETE等所有會計科目相關API",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T010",
+        "T009"
+      ],
+      "files": [
+        "server/src/controllers/accountSubjectController.ts",
+        "server/src/routes/accountRoutes.ts"
+      ]
+    },
+    {
+      "id": "T012",
+      "category": "資料模型",
+      "title": "建立銀行與分行資料模型與Repository",
+      "description": "建立Bank、Branch的資料模型和資料庫操作",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/Bank.ts",
+        "server/src/models/Branch.ts",
+        "server/src/services/bankService.ts"
+      ]
+    },
+    {
+      "id": "T013",
+      "category": "API實作",
+      "title": "實作銀行與分行API端點",
+      "description": "實作銀行和分行的所有CRUD API端點",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T012"
+      ],
+      "files": [
+        "server/src/controllers/bankController.ts",
+        "server/src/controllers/branchController.ts",
+        "server/src/routes/bankRoutes.ts",
+        "server/src/routes/branchRoutes.ts"
+      ]
+    },
+    {
+      "id": "T014",
+      "category": "資料模型",
+      "title": "建立銀行帳戶資料模型與Repository",
+      "description": "建立BankAccount的資料模型和資料庫操作",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T007",
+        "T012"
+      ],
+      "files": [
+        "server/src/models/BankAccount.ts",
+        "server/src/services/bankAccountService.ts"
+      ]
+    },
+    {
+      "id": "T015",
+      "category": "API實作",
+      "title": "實作銀行帳戶API端點",
+      "description": "實作銀行帳戶的所有CRUD API端點",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T014"
+      ],
+      "files": [
+        "server/src/controllers/bankAccountController.ts",
+        "server/src/routes/bankAccountRoutes.ts"
+      ]
+    },
+    {
+      "id": "T016",
+      "category": "資料模型",
+      "title": "建立專案資料模型與Repository",
+      "description": "建立Project的資料模型和資料庫操作",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/Project.ts",
+        "server/src/services/projectService.ts"
+      ]
+    },
+    {
+      "id": "T017",
+      "category": "API實作",
+      "title": "實作專案API端點",
+      "description": "實作專案的所有CRUD API端點",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T016"
+      ],
+      "files": [
+        "server/src/controllers/projectController.ts",
+        "server/src/routes/projectRoutes.ts"
+      ]
+    },
+    {
+      "id": "T018",
+      "category": "資料模型",
+      "title": "建立廠商資料模型與Repository",
+      "description": "建立Vendor及其關聯表（地址、聯絡人、發票資訊）的資料模型和資料庫操作",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 3,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/Vendor.ts",
+        "server/src/services/vendorService.ts"
+      ]
+    },
+    {
+      "id": "T019",
+      "category": "API實作",
+      "title": "實作廠商API端點",
+      "description": "實作廠商的所有CRUD API端點，包含關聯資料的處理",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2.5,
+      "dependencies": [
+        "T018"
+      ],
+      "files": [
+        "server/src/controllers/vendorController.ts",
+        "server/src/routes/vendorRoutes.ts"
+      ]
+    },
+    {
+      "id": "T020",
+      "category": "資料模型",
+      "title": "建立客戶資料模型與Repository",
+      "description": "建立Customer及其關聯表（地址、聯絡人、發票資訊）的資料模型和資料庫操作",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 3,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/Customer.ts",
+        "server/src/services/customerService.ts"
+      ]
+    },
+    {
+      "id": "T021",
+      "category": "API實作",
+      "title": "實作客戶API端點",
+      "description": "實作客戶的所有CRUD API端點，包含關聯資料的處理",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2.5,
+      "dependencies": [
+        "T020"
+      ],
+      "files": [
+        "server/src/controllers/customerController.ts",
+        "server/src/routes/customerRoutes.ts"
+      ]
+    },
+    {
+      "id": "T022",
+      "category": "資料模型",
+      "title": "建立傳票資料模型與Repository",
+      "description": "建立Voucher和VoucherEntry的資料模型和資料庫操作",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 3,
+      "dependencies": [
+        "T007",
+        "T010"
+      ],
+      "files": [
+        "server/src/models/Voucher.ts",
+        "server/src/services/voucherService.ts"
+      ]
+    },
+    {
+      "id": "T023",
+      "category": "API實作",
+      "title": "實作傳票API端點",
+      "description": "實作傳票的所有CRUD API端點，包含傳票明細的處理",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 3,
+      "dependencies": [
+        "T022"
+      ],
+      "files": [
+        "server/src/controllers/voucherController.ts",
+        "server/src/routes/voucherRoutes.ts"
+      ]
+    },
+    {
+      "id": "T024",
+      "category": "資料模型",
+      "title": "建立常用傳票資料模型與Repository",
+      "description": "建立CommonVoucher和CommonVoucherEntry的資料模型和資料庫操作",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T007",
+        "T010"
+      ],
+      "files": [
+        "server/src/models/CommonVoucher.ts",
+        "server/src/services/commonVoucherService.ts"
+      ]
+    },
+    {
+      "id": "T025",
+      "category": "API實作",
+      "title": "實作常用傳票API端點",
+      "description": "實作常用傳票的所有CRUD API端點",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T024"
+      ],
+      "files": [
+        "server/src/controllers/commonVoucherController.ts",
+        "server/src/routes/commonVoucherRoutes.ts"
+      ]
+    },
+    {
+      "id": "T026",
+      "category": "資料模型",
+      "title": "建立支票資料模型與Repository",
+      "description": "建立Check的資料模型和資料庫操作",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T007",
+        "T014"
+      ],
+      "files": [
+        "server/src/models/Check.ts",
+        "server/src/services/checkService.ts"
+      ]
+    },
+    {
+      "id": "T027",
+      "category": "API實作",
+      "title": "實作支票API端點",
+      "description": "實作支票的所有CRUD API端點，包含到期支票查詢和收受支票功能",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2.5,
+      "dependencies": [
+        "T026"
+      ],
+      "files": [
+        "server/src/controllers/checkController.ts",
+        "server/src/routes/checkRoutes.ts"
+      ]
+    },
+    {
+      "id": "T028",
+      "category": "資料模型",
+      "title": "建立常用支票資料模型與Repository",
+      "description": "建立CommonCheck的資料模型和資料庫操作",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/CommonCheck.ts",
+        "server/src/services/commonCheckService.ts"
+      ]
+    },
+    {
+      "id": "T029",
+      "category": "API實作",
+      "title": "實作常用支票API端點",
+      "description": "實作常用支票的所有CRUD API端點",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T028"
+      ],
+      "files": [
+        "server/src/controllers/commonCheckController.ts",
+        "server/src/routes/commonCheckRoutes.ts"
+      ]
+    },
+    {
+      "id": "T030",
+      "category": "資料模型",
+      "title": "建立片語資料模型與Repository",
+      "description": "建立Phrase的資料模型和資料庫操作",
+      "priority": "low",
+      "status": "pending",
+      "estimatedHours": 1,
+      "dependencies": [
+        "T007"
+      ],
+      "files": [
+        "server/src/models/Phrase.ts",
+        "server/src/services/phraseService.ts"
+      ]
+    },
+    {
+      "id": "T031",
+      "category": "API實作",
+      "title": "實作片語API端點",
+      "description": "實作片語的所有CRUD API端點",
+      "priority": "low",
+      "status": "pending",
+      "estimatedHours": 1,
+      "dependencies": [
+        "T030"
+      ],
+      "files": [
+        "server/src/controllers/phraseController.ts",
+        "server/src/routes/phraseRoutes.ts"
+      ]
+    },
+    {
+      "id": "T032",
+      "category": "報表功能",
+      "title": "實作現金流量報表API",
+      "description": "實作現金流量相關的所有API端點（report, export, data, check-data）",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 3,
+      "dependencies": [
+        "T022",
+        "T026"
+      ],
+      "files": [
+        "server/src/controllers/cashFlowController.ts",
+        "server/src/routes/cashFlowRoutes.ts",
+        "server/src/services/cashFlowService.ts"
+      ]
+    },
+    {
+      "id": "T033",
+      "category": "報表功能",
+      "title": "實作財務報表API",
+      "description": "實作試算表、資產負債表、損益表等財務報表API",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 4,
+      "dependencies": [
+        "T022",
+        "T010"
+      ],
+      "files": [
+        "server/src/controllers/reportController.ts",
+        "server/src/routes/reportRoutes.ts",
+        "server/src/services/reportService.ts"
+      ]
+    },
+    {
+      "id": "T034",
+      "category": "報表功能",
+      "title": "實作儀表板API",
+      "description": "實作儀表板統計數據、最近交易、快速操作等API",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 2.5,
+      "dependencies": [
+        "T022",
+        "T026"
+      ],
+      "files": [
+        "server/src/controllers/dashboardController.ts",
+        "server/src/routes/dashboardRoutes.ts",
+        "server/src/services/dashboardService.ts"
+      ]
+    },
+    {
+      "id": "T035",
+      "category": "檔案上傳",
+      "title": "實作檔案上傳API",
+      "description": "實作單一檔案和多檔案上傳API端點",
+      "priority": "low",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T008"
+      ],
+      "files": [
+        "server/src/controllers/uploadController.ts",
+        "server/src/routes/uploadRoutes.ts",
+        "server/src/middleware/upload.ts"
+      ]
+    },
+    {
+      "id": "T036",
+      "category": "路由整合",
+      "title": "整合所有API路由到主應用程式",
+      "description": "將所有路由整合到app.ts，設定/api前綴",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 1,
+      "dependencies": [
+        "T011",
+        "T013",
+        "T015",
+        "T017",
+        "T019",
+        "T021",
+        "T023",
+        "T025",
+        "T027",
+        "T029",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035"
+      ],
+      "files": [
+        "server/src/app.ts"
+      ]
+    },
+    {
+      "id": "T037",
+      "category": "測試與驗證",
+      "title": "測試所有API端點",
+      "description": "使用Postman或類似工具測試所有API端點的功能",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 4,
+      "dependencies": [
+        "T036"
+      ],
+      "files": []
+    },
+    {
+      "id": "T038",
+      "category": "文檔",
+      "title": "建立API文檔",
+      "description": "建立API端點說明文檔，包含請求格式和回應格式",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T036"
+      ],
+      "files": [
+        "docs/API.md"
+      ]
+    },
+    {
+      "id": "T039",
+      "category": "文檔",
+      "title": "建立資料庫結構文檔",
+      "description": "建立完整的資料庫表結構說明文檔",
+      "priority": "medium",
+      "status": "pending",
+      "estimatedHours": 1.5,
+      "dependencies": [
+        "T003"
+      ],
+      "files": [
+        "docs/DATABASE.md"
+      ]
+    },
+    {
+      "id": "T040",
+      "category": "文檔",
+      "title": "建立安裝與部署說明",
+      "description": "建立後端服務器的安裝、配置和部署說明文檔",
+      "priority": "high",
+      "status": "pending",
+      "estimatedHours": 2,
+      "dependencies": [
+        "T002",
+        "T006"
+      ],
+      "files": [
+        "docs/INSTALLATION.md",
+        "README_BACKEND.md"
+      ]
+    }
+  ],
+  "statusSummary": {
+    "total": 40,
+    "pending": 30,
+    "inProgress": 0,
+    "completed": 10,
+    "cancelled": 0
+  },
+  "categories": {
+    "專案初始化": 2,
+    "資料庫": 3,
+    "配置管理": 1,
+    "基礎設施": 3,
+    "資料模型": 11,
+    "API實作": 12,
+    "報表功能": 3,
+    "檔案上傳": 1,
+    "路由整合": 1,
+    "測試與驗證": 1,
+    "文檔": 2
+  }
+}

@@ -1,0 +1,310 @@
+-- =============================================
+-- 會計系統資料庫結構設計文檔
+-- Database: accfull
+-- =============================================
+
+-- 此文件包含完整的資料庫表結構設計說明
+-- 實際建立資料庫請使用 init.sql
+
+-- =============================================
+-- 1. 會計科目表 (account_subjects)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   code: NVARCHAR(50) (科目代碼，唯一)
+--   name: NVARCHAR(200) (科目名稱)
+--   type: NVARCHAR(50) (科目類型，如：資產、負債、權益、收入、費用)
+--   parent_id: UNIQUEIDENTIFIER (上級科目ID，可為NULL)
+--   description: NVARCHAR(500) (說明，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 2. 銀行表 (banks)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   code: NVARCHAR(50) (銀行代碼，唯一)
+--   name: NVARCHAR(200) (銀行名稱)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 3. 銀行分行表 (bank_branches)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   bank_id: UNIQUEIDENTIFIER (銀行ID，外鍵)
+--   code: NVARCHAR(50) (分行代碼)
+--   name: NVARCHAR(200) (分行名稱)
+--   address: NVARCHAR(500) (地址，可為NULL)
+--   phone: NVARCHAR(50) (電話，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 4. 銀行帳戶表 (bank_accounts)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   account_number: NVARCHAR(100) (帳戶號碼，唯一)
+--   bank_id: UNIQUEIDENTIFIER (銀行ID，外鍵)
+--   branch_id: UNIQUEIDENTIFIER (分行ID，外鍵，可為NULL)
+--   account_name: NVARCHAR(200) (帳戶名稱)
+--   balance: DECIMAL(18,2) (餘額，預設0)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 5. 專案表 (projects)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   code: NVARCHAR(50) (專案代碼，唯一)
+--   name: NVARCHAR(200) (專案名稱)
+--   company: NVARCHAR(200) (公司名稱)
+--   status: NVARCHAR(50) (狀態，如：進行中、已完成、已取消)
+--   start_date: DATE (開始日期，可為NULL)
+--   end_date: DATE (結束日期，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 6. 廠商主表 (vendors)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   vendor_code: NVARCHAR(50) (廠商代碼，唯一)
+--   company_name: NVARCHAR(200) (公司名稱)
+--   company_nationality: NVARCHAR(100) (公司國籍/簡稱，可為NULL)
+--   company_english_name: NVARCHAR(200) (英文名稱，可為NULL)
+--   company_website: NVARCHAR(500) (網站，可為NULL)
+--   company_currency: NVARCHAR(10) (幣別，可為NULL)
+--   mailing_fee_deducted: BIT (郵費是否扣除，預設0)
+--   company_category: NVARCHAR(50) (公司類別)
+--   notes: NVARCHAR(1000) (備註，可為NULL)
+--   status: NVARCHAR(20) (狀態：已啟用、未啟用)
+--   closing_day: INT (結帳日 1-31，可為NULL)
+--   collection_months: INT (收款月數，可為NULL)
+--   payment_day: INT (入款日 1-31，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 7. 廠商地址表 (vendor_addresses)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   vendor_id: UNIQUEIDENTIFIER (廠商ID，外鍵)
+--   address: NVARCHAR(500) (地址)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 8. 廠商聯絡人表 (vendor_contacts)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   vendor_id: UNIQUEIDENTIFIER (廠商ID，外鍵)
+--   contact_type: NVARCHAR(50) (聯絡人類型)
+--   contact_name: NVARCHAR(100) (聯絡人姓名)
+--   gender: NVARCHAR(10) (性別)
+--   department: NVARCHAR(100) (部門)
+--   job_title: NVARCHAR(100) (職稱)
+--   phone: NVARCHAR(50) (電話)
+--   extension: NVARCHAR(20) (分機)
+--   fax: NVARCHAR(50) (傳真)
+--   mobile: NVARCHAR(50) (手機)
+--   alternate_phone: NVARCHAR(50) (備用電話)
+--   email: NVARCHAR(200) (電子郵件)
+--   notes: NVARCHAR(500) (備註)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 9. 廠商發票資訊表 (vendor_invoice_info)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   vendor_id: UNIQUEIDENTIFIER (廠商ID，外鍵)
+--   tax_id: NVARCHAR(50) (統編)
+--   invoice_name: NVARCHAR(200) (發票名稱)
+--   invoice_address: NVARCHAR(500) (發票地址)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 10. 客戶主表 (customers)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   customer_code: NVARCHAR(50) (客戶代碼，唯一)
+--   company_name: NVARCHAR(200) (公司名稱)
+--   company_nationality: NVARCHAR(100) (公司國籍/簡稱，可為NULL)
+--   company_english_name: NVARCHAR(200) (英文名稱，可為NULL)
+--   company_website: NVARCHAR(500) (網站，可為NULL)
+--   company_currency: NVARCHAR(10) (幣別，可為NULL)
+--   industry: NVARCHAR(100) (產業，可為NULL)
+--   channel: NVARCHAR(100) (通路，可為NULL)
+--   company_phone: NVARCHAR(50) (公司電話，可為NULL)
+--   company_fax: NVARCHAR(50) (公司傳真，可為NULL)
+--   company_email: NVARCHAR(200) (公司郵件，可為NULL)
+--   mailing_fee_deducted: BIT (郵費是否扣除，預設0)
+--   company_category: NVARCHAR(50) (公司類別)
+--   notes: NVARCHAR(1000) (備註，可為NULL)
+--   status: NVARCHAR(20) (狀態：已啟用、未啟用)
+--   closing_day: INT (結帳日 1-31，可為NULL)
+--   collection_months: INT (收款月數，可為NULL)
+--   payment_day: INT (入款日 1-31，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 11. 客戶地址表 (customer_addresses)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   customer_id: UNIQUEIDENTIFIER (客戶ID，外鍵)
+--   address: NVARCHAR(500) (地址)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 12. 客戶聯絡人表 (customer_contacts)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   customer_id: UNIQUEIDENTIFIER (客戶ID，外鍵)
+--   contact_type: NVARCHAR(50) (聯絡人類型)
+--   contact_name: NVARCHAR(100) (聯絡人姓名)
+--   gender: NVARCHAR(10) (性別)
+--   department: NVARCHAR(100) (部門)
+--   job_title: NVARCHAR(100) (職稱)
+--   phone: NVARCHAR(50) (電話)
+--   extension: NVARCHAR(20) (分機)
+--   fax: NVARCHAR(50) (傳真)
+--   mobile: NVARCHAR(50) (手機)
+--   alternate_phone: NVARCHAR(50) (備用電話)
+--   email: NVARCHAR(200) (電子郵件)
+--   notes: NVARCHAR(500) (備註)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 13. 客戶發票資訊表 (customer_invoice_info)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   customer_id: UNIQUEIDENTIFIER (客戶ID，外鍵)
+--   tax_id: NVARCHAR(50) (統編)
+--   invoice_name: NVARCHAR(200) (發票名稱)
+--   invoice_address: NVARCHAR(500) (發票地址)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 14. 傳票主表 (vouchers)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   voucher_number: NVARCHAR(50) (傳票號碼，唯一)
+--   date: DATE (傳票日期)
+--   remarks: NVARCHAR(1000) (備註，可為NULL)
+--   created_by: NVARCHAR(100) (建立人，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 15. 傳票明細表 (voucher_entries)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   voucher_id: UNIQUEIDENTIFIER (傳票ID，外鍵)
+--   account_code: NVARCHAR(50) (會計科目代碼)
+--   account_name: NVARCHAR(200) (會計科目名稱)
+--   description: NVARCHAR(500) (摘要說明)
+--   debit: DECIMAL(18,2) (借方金額)
+--   credit: DECIMAL(18,2) (貸方金額)
+--   project_id: UNIQUEIDENTIFIER (專案ID，外鍵，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 16. 常用傳票主表 (common_vouchers)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   name: NVARCHAR(200) (常用傳票名稱)
+--   remarks: NVARCHAR(1000) (備註，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 17. 常用傳票明細表 (common_voucher_entries)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   common_voucher_id: UNIQUEIDENTIFIER (常用傳票ID，外鍵)
+--   account_code: NVARCHAR(50) (會計科目代碼)
+--   account_name: NVARCHAR(200) (會計科目名稱)
+--   description: NVARCHAR(500) (摘要說明)
+--   debit: DECIMAL(18,2) (借方金額)
+--   credit: DECIMAL(18,2) (貸方金額)
+--   project_id: UNIQUEIDENTIFIER (專案ID，外鍵，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+
+-- =============================================
+-- 18. 支票表 (checks)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   check_number: NVARCHAR(50) (支票號碼，唯一)
+--   amount: DECIMAL(18,2) (金額)
+--   bank_account_id: UNIQUEIDENTIFIER (銀行帳戶ID，外鍵)
+--   payee: NVARCHAR(200) (受款人)
+--   issue_date: DATE (開立日期)
+--   due_date: DATE (到期日期)
+--   status: NVARCHAR(50) (狀態，如：未兌現、已兌現、已退票)
+--   notes: NVARCHAR(500) (備註，可為NULL)
+--   is_consignment: BIT (是否為託收，預設0)
+--   project_id: UNIQUEIDENTIFIER (專案ID，外鍵，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 19. 常用支票表 (common_checks)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   name: NVARCHAR(200) (常用支票名稱)
+--   check_type: NVARCHAR(50) (支票類型)
+--   bank_account_id: UNIQUEIDENTIFIER (銀行帳戶ID，外鍵)
+--   amount: DECIMAL(18,2) (金額，可為NULL)
+--   payee: NVARCHAR(200) (受款人)
+--   description: NVARCHAR(500) (說明，可為NULL)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 20. 片語表 (phrases)
+-- =============================================
+-- 欄位：
+--   id: UNIQUEIDENTIFIER (主鍵)
+--   code: NVARCHAR(50) (片語代碼，唯一)
+--   content: NVARCHAR(500) (片語內容)
+--   account_code: NVARCHAR(50) (會計科目代碼)
+--   account_name: NVARCHAR(200) (會計科目名稱)
+--   created_at: DATETIME2 (建立時間)
+--   updated_at: DATETIME2 (更新時間)
+
+-- =============================================
+-- 索引設計說明
+-- =============================================
+-- 主要索引：
+--   1. 所有主鍵自動建立聚集索引
+--   2. 唯一欄位建立唯一索引（code, voucher_number, check_number等）
+--   3. 外鍵欄位建立非聚集索引（提高JOIN效能）
+--   4. 常用查詢欄位建立索引（如status, date等）
+
+-- =============================================
+-- 約束設計說明
+-- =============================================
+-- 主鍵約束：所有表都有id主鍵
+-- 外鍵約束：參見constraints.sql
+-- 唯一約束：code、number類欄位
+-- 檢查約束：status、date範圍等
+-- 預設值：created_at、updated_at等時間欄位
+

@@ -1,0 +1,473 @@
+{
+  "project": {
+    "name": "會計系統後端服務器開發",
+    "version": "1.0.0",
+    "description": "將會計系統從雲端資料庫架構改為獨立後端服務器架構，連接本地MSSQL資料庫",
+    "createdDate": "2024-12-24",
+    "lastUpdated": "2024-12-24"
+  },
+  "objectives": {
+    "primary": [
+      "建立獨立後端服務器程序",
+      "連接到本地MSSQL資料庫（192.168.1.212）",
+      "實作所有前端API端點",
+      "提供資料庫結構SQL腳本",
+      "支援配置檔案管理資料庫連線資訊"
+    ],
+    "secondary": [
+      "確保API與前端服務層完全對應",
+      "提供完整的錯誤處理機制",
+      "實作資料驗證與安全性",
+      "提供清楚的檔案結構與文檔"
+    ]
+  },
+  "architecture": {
+    "frontend": {
+      "location": "./src",
+      "type": "React + TypeScript + Vite",
+      "apiBaseUrl": "http://localhost:3001/api",
+      "status": "已存在，無需修改"
+    },
+    "backend": {
+      "location": "./server",
+      "type": "Node.js + Express + TypeScript",
+      "port": 3001,
+      "apiBasePath": "/api",
+      "status": "需新建"
+    },
+    "database": {
+      "type": "Microsoft SQL Server",
+      "host": "192.168.1.212",
+      "port": 1433,
+      "username": "sa",
+      "password": "sa",
+      "database": "accfull",
+      "connectionString": "需透過配置檔案管理"
+    },
+    "configuration": {
+      "file": "./server/config/database.json",
+      "format": "JSON",
+      "purpose": "管理資料庫連線設定，方便未來更換主機"
+    }
+  },
+  "databaseRequirements": {
+    "schemaLocation": "./database/schema.sql",
+    "tables": [
+      {
+        "name": "account_subjects",
+        "description": "會計科目表",
+        "primaryKey": "id",
+        "fields": ["id", "code", "name", "type", "parent_id", "description", "created_at", "updated_at"]
+      },
+      {
+        "name": "banks",
+        "description": "銀行資料表",
+        "primaryKey": "id",
+        "fields": ["id", "code", "name", "created_at", "updated_at"]
+      },
+      {
+        "name": "bank_branches",
+        "description": "銀行分行表",
+        "primaryKey": "id",
+        "fields": ["id", "bank_id", "code", "name", "address", "phone", "created_at", "updated_at"]
+      },
+      {
+        "name": "bank_accounts",
+        "description": "銀行帳戶表",
+        "primaryKey": "id",
+        "fields": ["id", "account_number", "bank_id", "branch_id", "account_name", "balance", "created_at", "updated_at"]
+      },
+      {
+        "name": "projects",
+        "description": "專案表",
+        "primaryKey": "id",
+        "fields": ["id", "code", "name", "company", "status", "start_date", "end_date", "created_at", "updated_at"]
+      },
+      {
+        "name": "vendors",
+        "description": "廠商資料表",
+        "primaryKey": "id",
+        "fields": ["id", "vendor_code", "company_name", "company_nationality", "company_english_name", "company_website", "company_currency", "mailing_fee_deducted", "company_category", "notes", "status", "closing_day", "collection_months", "payment_day", "created_at", "updated_at"]
+      },
+      {
+        "name": "vendor_addresses",
+        "description": "廠商地址表",
+        "primaryKey": "id",
+        "fields": ["id", "vendor_id", "address", "created_at"]
+      },
+      {
+        "name": "vendor_contacts",
+        "description": "廠商聯絡人表",
+        "primaryKey": "id",
+        "fields": ["id", "vendor_id", "contact_type", "contact_name", "gender", "department", "job_title", "phone", "extension", "fax", "mobile", "alternate_phone", "email", "notes", "created_at"]
+      },
+      {
+        "name": "vendor_invoice_info",
+        "description": "廠商發票資訊表",
+        "primaryKey": "id",
+        "fields": ["id", "vendor_id", "tax_id", "invoice_name", "invoice_address", "created_at"]
+      },
+      {
+        "name": "customers",
+        "description": "客戶資料表",
+        "primaryKey": "id",
+        "fields": ["id", "customer_code", "company_name", "company_nationality", "company_english_name", "company_website", "company_currency", "industry", "channel", "company_phone", "company_fax", "company_email", "mailing_fee_deducted", "company_category", "notes", "status", "closing_day", "collection_months", "payment_day", "created_at", "updated_at"]
+      },
+      {
+        "name": "customer_addresses",
+        "description": "客戶地址表",
+        "primaryKey": "id",
+        "fields": ["id", "customer_id", "address", "created_at"]
+      },
+      {
+        "name": "customer_contacts",
+        "description": "客戶聯絡人表",
+        "primaryKey": "id",
+        "fields": ["id", "customer_id", "contact_type", "contact_name", "gender", "department", "job_title", "phone", "extension", "fax", "mobile", "alternate_phone", "email", "notes", "created_at"]
+      },
+      {
+        "name": "customer_invoice_info",
+        "description": "客戶發票資訊表",
+        "primaryKey": "id",
+        "fields": ["id", "customer_id", "tax_id", "invoice_name", "invoice_address", "created_at"]
+      },
+      {
+        "name": "vouchers",
+        "description": "傳票主表",
+        "primaryKey": "id",
+        "fields": ["id", "voucher_number", "date", "remarks", "created_by", "created_at", "updated_at"]
+      },
+      {
+        "name": "voucher_entries",
+        "description": "傳票明細表",
+        "primaryKey": "id",
+        "fields": ["id", "voucher_id", "account_code", "account_name", "description", "debit", "credit", "project_id", "created_at"]
+      },
+      {
+        "name": "common_vouchers",
+        "description": "常用傳票主表",
+        "primaryKey": "id",
+        "fields": ["id", "name", "remarks", "created_at", "updated_at"]
+      },
+      {
+        "name": "common_voucher_entries",
+        "description": "常用傳票明細表",
+        "primaryKey": "id",
+        "fields": ["id", "common_voucher_id", "account_code", "account_name", "description", "debit", "credit", "project_id", "created_at"]
+      },
+      {
+        "name": "checks",
+        "description": "支票表",
+        "primaryKey": "id",
+        "fields": ["id", "check_number", "amount", "bank_account_id", "payee", "issue_date", "due_date", "status", "notes", "is_consignment", "project_id", "created_at", "updated_at"]
+      },
+      {
+        "name": "common_checks",
+        "description": "常用支票表",
+        "primaryKey": "id",
+        "fields": ["id", "name", "check_type", "bank_account_id", "amount", "payee", "description", "created_at", "updated_at"]
+      },
+      {
+        "name": "phrases",
+        "description": "片語表",
+        "primaryKey": "id",
+        "fields": ["id", "phrase", "account_code", "account_name", "created_at", "updated_at"]
+      }
+    ]
+  },
+  "apiEndpoints": {
+    "accounts": {
+      "basePath": "/api/accounts",
+      "methods": {
+        "GET /": "取得會計科目列表",
+        "GET /:id": "取得會計科目詳情",
+        "POST /": "新增會計科目",
+        "PUT /:id": "更新會計科目",
+        "DELETE /:id": "刪除會計科目"
+      }
+    },
+    "banks": {
+      "basePath": "/api/banks",
+      "methods": {
+        "GET /": "取得銀行列表",
+        "GET /:id": "取得銀行詳情",
+        "POST /": "新增銀行",
+        "PUT /:id": "更新銀行",
+        "DELETE /:id": "刪除銀行",
+        "GET /:id/branches": "取得分行列表"
+      }
+    },
+    "branches": {
+      "basePath": "/api/branches",
+      "methods": {
+        "GET /": "取得分行列表",
+        "GET /:id": "取得分行詳情",
+        "POST /": "新增分行",
+        "PUT /:id": "更新分行",
+        "DELETE /:id": "刪除分行"
+      }
+    },
+    "bankAccounts": {
+      "basePath": "/api/bank-accounts",
+      "methods": {
+        "GET /": "取得銀行帳戶列表",
+        "GET /:id": "取得銀行帳戶詳情",
+        "POST /": "新增銀行帳戶",
+        "PUT /:id": "更新銀行帳戶",
+        "DELETE /:id": "刪除銀行帳戶"
+      }
+    },
+    "projects": {
+      "basePath": "/api/projects",
+      "methods": {
+        "GET /": "取得專案列表",
+        "GET /:id": "取得專案詳情",
+        "POST /": "新增專案",
+        "PUT /:id": "更新專案",
+        "DELETE /:id": "刪除專案"
+      }
+    },
+    "vendors": {
+      "basePath": "/api/vendors",
+      "methods": {
+        "GET /": "取得廠商列表",
+        "GET /:id": "取得廠商詳情",
+        "POST /": "新增廠商",
+        "PUT /:id": "更新廠商",
+        "DELETE /:id": "刪除廠商"
+      }
+    },
+    "customers": {
+      "basePath": "/api/customers",
+      "methods": {
+        "GET /": "取得客戶列表",
+        "GET /:id": "取得客戶詳情",
+        "POST /": "新增客戶",
+        "PUT /:id": "更新客戶",
+        "DELETE /:id": "刪除客戶"
+      }
+    },
+    "vouchers": {
+      "basePath": "/api/vouchers",
+      "methods": {
+        "GET /": "取得傳票列表",
+        "GET /:id": "取得傳票詳情",
+        "POST /": "新增傳票",
+        "PUT /:id": "更新傳票",
+        "DELETE /:id": "刪除傳票"
+      }
+    },
+    "commonVouchers": {
+      "basePath": "/api/common-vouchers",
+      "methods": {
+        "GET /": "取得常用傳票列表",
+        "GET /:id": "取得常用傳票詳情",
+        "POST /": "新增常用傳票",
+        "PUT /:id": "更新常用傳票",
+        "DELETE /:id": "刪除常用傳票"
+      }
+    },
+    "checks": {
+      "basePath": "/api/checks",
+      "methods": {
+        "GET /": "取得支票列表",
+        "GET /:id": "取得支票詳情",
+        "POST /": "新增支票",
+        "PUT /:id": "更新支票",
+        "DELETE /:id": "刪除支票",
+        "GET /maturity": "取得到期支票",
+        "POST /receive": "收受支票"
+      }
+    },
+    "commonChecks": {
+      "basePath": "/api/common-checks",
+      "methods": {
+        "GET /": "取得常用支票列表",
+        "GET /:id": "取得常用支票詳情",
+        "POST /": "新增常用支票",
+        "PUT /:id": "更新常用支票",
+        "DELETE /:id": "刪除常用支票"
+      }
+    },
+    "phrases": {
+      "basePath": "/api/phrases",
+      "methods": {
+        "GET /": "取得片語列表",
+        "GET /:id": "取得片語詳情",
+        "POST /": "新增片語",
+        "PUT /:id": "更新片語",
+        "DELETE /:id": "刪除片語"
+      }
+    },
+    "cashFlow": {
+      "basePath": "/api/cash-flow",
+      "methods": {
+        "GET /report": "取得現金流量報表",
+        "GET /export": "匯出現金流量",
+        "GET /data": "取得現金流量數據",
+        "GET /check-data": "取得支票數據"
+      }
+    },
+    "reports": {
+      "basePath": "/api/reports",
+      "methods": {
+        "GET /trial-balance": "取得試算表",
+        "GET /balance-sheet": "取得資產負債表",
+        "GET /income-statement": "取得損益表"
+      }
+    },
+    "dashboard": {
+      "basePath": "/api/dashboard",
+      "methods": {
+        "GET /stats": "取得統計數據",
+        "GET /transactions": "取得最近交易",
+        "GET /quick-actions": "取得快速操作"
+      }
+    },
+    "upload": {
+      "basePath": "/api/upload",
+      "methods": {
+        "POST /file": "上傳單一檔案",
+        "POST /files": "上傳多個檔案"
+      }
+    }
+  },
+  "fileStructure": {
+    "server": {
+      "description": "後端服務器目錄",
+      "subdirectories": [
+        {
+          "path": "server/src",
+          "description": "原始碼目錄"
+        },
+        {
+          "path": "server/src/controllers",
+          "description": "API控制器"
+        },
+        {
+          "path": "server/src/services",
+          "description": "業務邏輯服務層"
+        },
+        {
+          "path": "server/src/models",
+          "description": "資料模型定義"
+        },
+        {
+          "path": "server/src/routes",
+          "description": "API路由定義"
+        },
+        {
+          "path": "server/src/middleware",
+          "description": "中介軟體（驗證、錯誤處理等）"
+        },
+        {
+          "path": "server/src/utils",
+          "description": "工具函數"
+        },
+        {
+          "path": "server/config",
+          "description": "配置檔案目錄"
+        },
+        {
+          "path": "database",
+          "description": "資料庫腳本目錄"
+        }
+      ]
+    }
+  },
+  "technicalRequirements": {
+    "backend": {
+      "runtime": "Node.js >= 18.0.0",
+      "framework": "Express.js",
+      "language": "TypeScript",
+      "databaseDriver": "mssql (tedious)",
+      "packageManager": "npm 或 yarn"
+    },
+    "database": {
+      "version": "SQL Server 2012 或更高版本",
+      "charset": "UTF-8",
+      "collation": "Chinese_Taiwan_Stroke_CI_AS 或 UTF8"
+    }
+  },
+  "configurationManagement": {
+    "configFile": {
+      "path": "server/config/database.json",
+      "format": "JSON",
+      "structure": {
+        "host": "資料庫主機IP",
+        "port": "資料庫端口（預設1433）",
+        "database": "資料庫名稱",
+        "user": "資料庫使用者名稱",
+        "password": "資料庫密碼",
+        "options": {
+          "encrypt": "是否加密連線",
+          "trustServerCertificate": "信任伺服器憑證",
+          "enableArithAbort": "啟用算術中止"
+        }
+      },
+      "example": {
+        "host": "192.168.1.212",
+        "port": 1433,
+        "database": "accfull",
+        "user": "sa",
+        "password": "sa",
+        "options": {
+          "encrypt": false,
+          "trustServerCertificate": true,
+          "enableArithAbort": true
+        }
+      }
+    }
+  },
+  "deliverables": {
+    "code": [
+      "完整的後端服務器程式碼",
+      "所有API端點實作",
+      "資料庫連線管理模組",
+      "錯誤處理機制",
+      "資料驗證邏輯"
+    ],
+    "database": [
+      "完整的資料庫結構SQL腳本（schema.sql）",
+      "資料庫初始化腳本",
+      "索引與約束定義"
+    ],
+    "documentation": [
+      "API文檔",
+      "資料庫結構文檔",
+      "安裝與部署說明",
+      "配置檔案說明"
+    ],
+    "configuration": [
+      "資料庫配置檔案範本",
+      "環境變數配置範本",
+      "package.json（後端依賴）"
+    ]
+  },
+  "constraints": {
+    "database": {
+      "host": "固定為192.168.1.212（可透過配置檔案修改）",
+      "credentials": "sa/sa（可透過配置檔案修改）",
+      "database": "accfull（需手動建立）"
+    },
+    "compatibility": {
+      "frontend": "必須與現有前端API呼叫完全相容",
+      "apiStructure": "必須與src/config/api.ts中定義的端點一致"
+    }
+  },
+  "successCriteria": {
+    "functional": [
+      "所有API端點正常運作",
+      "資料庫CRUD操作成功",
+      "配置檔案可正常載入與使用",
+      "錯誤處理機制完善"
+    ],
+    "technical": [
+      "程式碼符合TypeScript規範",
+      "API回應格式與前端期望一致",
+      "資料庫連線穩定",
+      "性能符合要求"
+    ]
+  }
+}
+
