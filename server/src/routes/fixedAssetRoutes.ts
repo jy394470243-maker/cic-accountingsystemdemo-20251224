@@ -27,3 +27,4 @@ router.delete('/maintenance-records/:id', fixedAssetController.deleteMaintenance
 export default router;
 
 
+

@@ -16,3 +16,4 @@ router.delete('/:id', bankAccountController.deleteBankAccount);
 export default router;
 
 
+

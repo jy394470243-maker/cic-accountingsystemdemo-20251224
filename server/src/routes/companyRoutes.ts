@@ -12,3 +12,4 @@ router.get('/', companyController.getCompanies);
 export default router;
 
 
+
